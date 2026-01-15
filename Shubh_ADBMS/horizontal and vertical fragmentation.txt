@@ -1,0 +1,84 @@
+4)Implement horizontal and vertical fragmentation by partitioning tables: Horizontal: 
+Rows based on region. Vertical: Columns for specific departments.
+
+CREATE DATABASE CompanyDB;
+
+USE CompanyDB;
+CREATE TABLE Employee (
+        EmpID INT PRIMARY KEY,
+         EmpName VARCHAR(50),
+       Region VARCHAR(20),
+         Department VARCHAR(20),
+         Salary INT,
+         Phone VARCHAR(15)
+     );
+
+INSERT INTO Employee VALUES
+    (1, 'VAISHNAVI', 'North', 'HR', 40000, ' 9322881419'),
+     (2, 'NUZHAT', 'South', 'IT', 60000, '9960605237'),
+     (3, 'SHUBHANGI', 'East', 'Finance', 55000, '8605948516'),
+     (4, 'TRUPTI', 'West', 'IT', 65000, '9209751187'),
+     (5, 'SAKSHI', 'North', 'HR', 42000, '7766554433');
+
+SELECT * FROM Employee;
+
+CREATE TABLE Emp_North AS
+     SELECT * FROM Employee WHERE Region = 'North';
+
+CREATE TABLE Emp_South AS
+    SELECT * FROM Employee WHERE Region = 'South';
+
+mysql> CREATE TABLE Emp_East AS
+     SELECT * FROM Employee WHERE Region = 'East';
+
+CREATE TABLE Emp_West AS
+     SELECT * FROM Employee WHERE Region = 'West';
+
+SELECT * FROM Emp_North;
+
+SELECT * FROM Emp_South;
+
+SELECT * FROM Emp_East;
+
+SELECT * FROM Emp_West;
+
+CREATE TABLE Emp_HR (
+         EmpID INT PRIMARY KEY,
+        EmpName VARCHAR(50),
+        Department VARCHAR(20),
+        Phone VARCHAR(15)
+     );
+
+INSERT INTO Emp_HR
+   SELECT EmpID, EmpName, Department, Phone
+     FROM Employee;
+
+CREATE TABLE Emp_Finance (
+         EmpID INT PRIMARY KEY,
+        Salary INT
+     );
+
+INSERT INTO Emp_Finance
+     SELECT EmpID, Salary
+     FROM Employee;
+
+ SELECT * FROM Emp_HR;
+
+SELECT * FROM Emp_Finance;
+
+SELECT H.EmpID, H.EmpName, H.Department, H.Phone, F.Salary
+   FROM Emp_HR H
+     JOIN Emp_Finance F ON H.EmpID = F.EmpID;
+
+SELECT H.EmpID, H.EmpName, H.Department, H.Phone, F.Salary
+     FROM Emp_HR H
+     JOIN Emp_Finance F ON H.EmpID = F.EmpID;
+
+SELECT H.EmpID, H.EmpName, H.Department, H.Phone, F.Salary
+     FROM Emp_HR H
+     JOIN Emp_Finance F ON H.EmpID = F.EmpID;
+
+SELECT H.EmpID, H.EmpName, H.Department, H.Phone, F.Salary
+    FROM Emp_HR H
+     JOIN Emp_Finance F ON H.EmpID = F.EmpID;
+

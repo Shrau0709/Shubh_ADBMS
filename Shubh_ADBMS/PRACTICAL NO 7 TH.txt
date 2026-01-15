@@ -1,0 +1,97 @@
+PRACTICAL NO=7
+Practical: Implement CRUD (Create, Read, Update, Delete) Operations Using MongoDB
+Aim
+To implement basic CRUD operations (Create, Read, Update, Delete) using MongoDB.
+Objective
+ To understand how data is stored in MongoDB using collections and documents.
+ To learn how to insert, retrieve, modify, and remove data using MongoDB commands.
+ To gain practical knowledge of performing database operations in a NoSQL environment.
+ To understand the syntax and usage of Mongo Shell / MongoDB Compass for CRUD
+operations.
+Required Software / Tools
+ MongoDB Server
+ Mongo Shell or MongoDB Compass
+ Windows
+Theory
+ MongoDB is a NoSQL, document-oriented database that stores data in BSON (Binary
+JSON) format.
+ CRUD operations enable users to manage database records:
+o Create – Insert new documents
+o Read – Fetch existing documents
+o Update – Modify existing documents
+o Delete – Remove documents from a collection
+CRUD Operations
+1. CREATE Operation
+Used to insert documents into a collection.
+Commands:
+use GITADB;
+<switched to db GITADB
+>db.students.insertOne({ roll:101, name:"Amit",dept:"CSE" ,cgpa:8.5});
+<{
+ acknowledged: true,
+ insertedId: ObjectId('691fda38ff0161bf8a14ef5f')
+ }
+>db.students.insertMany([{ roll:102, name:"Pooja", dept:"ESE" ,cgpa:9.1}, {roll:103,
+name:"Rahul", dept:"ME", cgpa:9.5}]);
+< {
+ acknowledged: true,
+ insertedIds: {
+ '0': ObjectId('691fdb44ff0161bf8a14ef60'),
+ '1': ObjectId('691fdb44ff0161bf8a14ef61')
+ }
+}
+2. READ Operation
+Used to retrieve documents from a collection.
+Commands:
+> db.students.find()
+< {
+ _id: ObjectId('691fda38ff0161bf8a14ef5f'),
+ roll: 101,
+ name: 'Amit',
+ dept: 'CSE',
+ cgpa: 8.5
+}
+{
+ _id: ObjectId('691fdb44ff0161bf8a14ef60'),
+ roll: 102,
+ name: 'Pooja',
+ dept: 'ESE',
+ cgpa: 9.1
+}
+{
+ _id: ObjectId('691fdb44ff0161bf8a14ef61'),
+ roll: 103,
+ name: 'Rahul',
+ dept: 'ME',
+ cgpa: 9.5
+}
+> db.students.find({ roll:102 });
+< {
+ _id: ObjectId('691fdb44ff0161bf8a14ef60'),
+ roll: 102,
+ name: 'Pooja',
+ dept: 'ESE',
+ cgpa: 9.1
+ }
+3. UPDATE Operation
+Used to modify existing documents.
+Commands:
+> db.students.updateOne( { roll:103 }, {$set : {cgpa :8.3 }});
+< {
+ acknowledged: true,
+ insertedId: null,
+ matchedCount: 1,
+ modifiedCount: 1,
+ upsertedCount: 0
+ }
+4. DELETE Operation
+Used to remove documents from a collection.
+Commands:
+> db.students.deleteOne( {roll:101});
+< {
+ acknowledged: true,
+ deletedCount: 1
+ }
+RESULT:
+CRUD operations in MongoDB provide an easy and flexible way to manage data. Understanding
+these operations helps in building scalable NoSQL-based applications.

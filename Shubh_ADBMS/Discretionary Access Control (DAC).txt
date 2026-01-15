@@ -1,0 +1,31 @@
+4) Implement Discretionary Access Control (DAC) to demonstrate granting and revoking privileges in a DBMS.
+
+CREATE DATABASE company_db;
+
+USE company_db;
+ CREATE TABLE employee (
+         emp_id INT PRIMARY KEY,
+         emp_name VARCHAR(50),
+         salary INT
+     );
+
+ INSERT INTO employee VALUES
+     (1, 'VAISHNAVI', 30000),
+     (2, 'NUZHAT', 30000),
+     (3, 'SHUBHANGI', 35000);
+
+SELECT * FROM employee;
+
+CREATE USER 'manager'@'localhost' IDENTIFIED BY 'manager123';
+
+GRANT SELECT, INSERT ON company_db.employee TO 'manager'@'localhost';
+
+CREATE USER 'clerk'@'localhost' IDENTIFIED BY 'clerk123';
+
+GRANT SELECT ON company_db.employee TO 'clerk'@'localhost';
+
+SHOW GRANTS FOR 'manager'@'localhost';
+
+SHOW GRANTS FOR 'clerk'@'localhost';
+REVOKE INSERT ON company_db.employee FROM 'manager'@'localhost'
+SHOW GRANTS FOR 'manager'@'localhost';

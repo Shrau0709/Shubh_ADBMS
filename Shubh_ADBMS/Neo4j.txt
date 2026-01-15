@@ -1,0 +1,34 @@
+                    Neo4j
+Single Node –
+CREATE(a:person{name:"Trupti",age:22})
+	
+Show Node – 
+CREATE(b:movie{name:"Bolt",released:2022}) 
+RETURN b
+
+Multiple Node – 
+CREATE (c:person{name:"Snehal",age:21}),
+       (d:person{name:"Saniya",age:22})
+        RETURN c, d
+
+All Node Read – 
+MATCH(a) RETURN a
+
+Particular Node Read – 
+MATCH(a:person{name:"Trupti"}) 
+RETURN a
+
+
+Update Node –
+MATCH(a:person{name:"Trupti"}) SET a.age = 23;
+
+
+Delete Node – 
+
+MATCH (c:person{name:"Snehal"}) DELETE c;
+
+Creating Relationship – 
+MATCH(a:person{name:"Trupti"}),        
+     (b:movie{name:"Bolt"})
+CREATE (a)-[:ACTED_IN]->(b)
+RETURN a, b;

@@ -1,0 +1,137 @@
+1)Implement Joins, Nested Queries, Set Operations, Views, Indexes, Stored Procedures, 
+Triggers, Cursors. 
+
+CREATE DATABASE CollegeDB;
+
+USE CollegeDB;
+
+CREATE TABLE Department (
+      dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50)
+    );
+
+INSERT INTO Department VALUES
+     (1,'Computer'),
+     (2,'IT'),
+     (3,'Mechanical');
+
+ SELECT * FROM Department;
+
+ CREATE TABLE Student (
+        student_id INT PRIMARY KEY,
+         name VARCHAR(50),
+         dept_id INT,
+         marks INT,
+        FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+     );
+
+INSERT INTO Student VALUES
+     (101,'VAISHNAVI',1,85),
+     (102,'NUZHAT',2,72),
+     (103,'SHUBHANGI',1,90),
+     (104,'TRUPTI',3,65);
+
+mysql> SELECT * FROM Student;
+
+ SELECT s.name, d.dept_name
+     FROM Student s
+     INNER JOIN Department d
+     ON s.dept_id = d.dept_id;
+
+SELECT s.name, d.dept_name
+     FROM Student s
+     LEFT JOIN Department d
+     ON s.dept_id = d.dept_id;
+
+ SELECT s.name, d.dept_name
+     FROM Student s
+     RIGHT JOIN Department d
+     ON s.dept_id = d.dept_id;
+
+
+ SELECT name
+     FROM Student
+     WHERE marks > (SELECT AVG(marks) FROM Student);
+
+ SELECT name
+     FROM Student
+     WHERE dept_id = (
+        SELECT dept_id FROM Department WHERE dept_name='Computer'
+    );
+
+ SELECT name FROM Student WHERE dept_id=1
+     UNION
+     SELECT name FROM Student WHERE marks > 80;
+
+ SELECT name FROM Student WHERE dept_id=1
+     UNION ALL
+     SELECT name FROM Student WHERE marks > 80;
+
+ CREATE VIEW Student_Details AS
+     SELECT s.student_id, s.name, d.dept_name, s.marks
+     FROM Student s
+     JOIN Department d
+     ON s.dept_id = d.dept_id;
+
+ SELECT * FROM Student_Details;
+
+ CREATE INDEX idx_marks ON Student(marks);
+
+DROP INDEX idx_marks ON Student;
+
+ DELIMITER //
+
+ CREATE PROCEDURE GetStudentsByDept(IN deptName VARCHAR(50))
+    BEGIN
+        SELECT s.name, s.marks
+        FROM Student s
+        JOIN Department d
+        ON s.dept_id = d.dept_id
+        WHERE d.dept_name = deptName;
+     END //
+
+
+DELIMITER ;
+CALL GetStudentsByDept('Computer');
+
+
+CREATE TABLE Student_Log (
+    log_id INT AUTO_INCREMENT PRIMARY KEY,
+    message VARCHAR(100)
+    );
+
+ DELIMITER //
+
+CREATE TRIGGER before_student_insert
+     BEFORE INSERT ON Student
+     FOR EACH ROW
+     BEGIN
+         INSERT INTO Student_Log(message)
+         VALUES('New student record inserted');
+     END //
+
+ DELIMITER ;
+DELIMITER //
+CREATE PROCEDURE StudentCursor()
+     BEGIN
+        DECLARE done INT DEFAULT 0;
+        DECLARE sname VARCHAR(50);
+    
+         DECLARE cur CURSOR FOR SELECT name FROM Student;
+        DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+    
+        OPEN cur;
+    
+        read_loop: LOOP
+            FETCH cur INTO sname;
+             IF done = 1 THEN
+                 LEAVE read_loop;
+             END IF;
+             SELECT sname;
+        END LOOP;
+    
+         CLOSE cur;
+     END //
+
+DELIMITER ;
+CALL StudentCursor();

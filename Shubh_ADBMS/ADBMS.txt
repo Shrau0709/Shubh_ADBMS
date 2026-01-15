@@ -1,0 +1,113 @@
+1)Create database and create user then create table employee insert details with constraints 
+
+CREATE DATABASE CompanyDB;
+USE CompanyDB;
+CREATE USER 'empuser'@'localhost' IDENTIFIED BY 'emp123';
+GRANT ALL PRIVILEGES ON CompanyDB.* TO 'empuser'@'localhost';
+FLUSH PRIVILEGES;
+
+CREATE TABLE Employee (
+    EmpID INT PRIMARY KEY,
+    EmpName VARCHAR(50) NOT NULL,
+    Age INT CHECK (Age >= 18),
+    Email VARCHAR(50) UNIQUE,
+    Salary DECIMAL(10,2) NOT NULL,
+    Dept VARCHAR(30) DEFAULT 'IT'
+);
+
+INSERT INTO Employee VALUES
+(101, 'Rahul Sharma', 25, 'rahul@gmail.com', 35000, 'HR'),
+(102, 'Anita Desai', 28, 'anita@gmail.com', 40000, 'IT'),
+(103, 'Amit Verma', 30, 'amit@gmail.com', 45000, DEFAULT);
+
+SELECT * FROM Employee;
+
+SELECT * 
+FROM Employee 
+WHERE Salary > 3000
+ORDER BY EmpName;
+
+
+
+
+2)a)create a database with your roll no or name
+  b)create a  two table like employee database and department database. 
+  c)Apply or demonstrate rollback and commit 
+
+CREATE DATABASE RollNo_35;
+USE RollNo_35;
+CREATE TABLE Employee (
+    EmpID INT PRIMARY KEY,
+    EmpName VARCHAR(50) NOT NULL,
+    Salary DECIMAL(10,2),
+    DeptID INT,
+    FOREIGN KEY (DeptID) REFERENCES Department(DeptID)
+);
+
+INSERT INTO Department VALUES
+(1, 'IT'),
+(2, 'HR');
+
+
+CREATE TABLE Department (
+    DeptID INT PRIMARY KEY,
+    DeptName VARCHAR(30) NOT NULL
+);
+
+INSERT INTO Employee VALUES
+(101, 'Amit', 40000, 1),
+(102, 'Neha', 35000, 2);
+
+START TRANSACTION;
+
+INSERT INTO Employee VALUES (103, 'Rahul', 30000, 1);
+
+COMMIT;
+
+START TRANSACTION;
+
+INSERT INTO Employee VALUES (104, 'Pooja', 28000, 2);
+
+ROLLBACK;
+
+SELECT * FROM Employee;
+
+3)Mongo -
+
+db.accounts.insertMany([
+  { accNo: 101, name: "Amit", balance: 3000 },
+  { accNo: 102, name: "Neha", balance: 7000 },
+  { accNo: 103, name: "Rahul", balance: 12000 },
+  { accNo: 104, name: "Pooja", balance: 4500 }
+])
+
+db.accounts.find({ balance: { $gt: 5000 } })
+
+
+4)Opne mongoodb shell, create a databases, create dataset / cluster, create collection, show collections
+
+db.createCollection("students")
+db.students.insertOne({name:"Amit", roll:1})
+show collections
+show dbs
+
+
+5) Create database, use database, show current Database, create collection, show collections
+
+use myDatabase
+db.createCollection("students")
+db.students.insertOne({ name: "Amit", roll: 1 })
+show collections
+
+
+6)PL SQL
+conn
+ed d:/trupti.sql
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('TRUPTI');
+END;
+/
+
+SET SERVEROUTPUT ON;
+

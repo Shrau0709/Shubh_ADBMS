@@ -1,0 +1,26 @@
+             MongoDB
+
+
+1)Create –
+   db.student.insertOne({roll:1,name:”Trupti”});
+   db.student.insertMany([{roll:2,name:”Sakshi”},
+                                       {roll:3,name:”Parth”}]);
+
+
+
+2)Read –
+   db.student.find({name:”Trupti”});
+
+
+
+3)Update –
+     db.student.updateOne(
+          {roll:2},
+          {$set:{name:”Sakshi Salunkhe”}});
+
+
+
+4)Delete –
+     db.student.deleteOne({name:”Parth”});
+
+     db.student.find()

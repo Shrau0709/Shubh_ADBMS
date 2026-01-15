@@ -1,0 +1,67 @@
+5)Implement a view that integrates multiple fragmented tables.
+
+CREATE DATABASE company_db;
+USE company_db;
+CREATE TABLE emp_north (
+         emp_id INT PRIMARY KEY,
+         emp_name VARCHAR(50),
+         region VARCHAR(20)
+     );
+
+INSERT INTO emp_north VALUES
+     (1, 'VAISHNAVI', 'North'),
+     (2, 'NUZHAT', 'North');
+
+ SELECT * FROM  emp_north;
+
+
+CREATE TABLE emp_south (
+         emp_id INT PRIMARY KEY,
+         emp_name VARCHAR(50),
+         region VARCHAR(20)
+     );
+
+INSERT INTO emp_south VALUES
+     (3, 'Kiran', 'South'),
+     (4, 'SHUBHANGI','South');
+
+SELECT * FROM emp_south;
+
+CREATE TABLE emp_personal (
+         emp_id INT PRIMARY KEY,
+        dept VARCHAR(30)
+     );
+
+INSERT INTO emp_personal VALUES
+     (1, 'HR'),
+     (2, 'IT'),
+     (3, 'Finance'),
+     (4, 'Marketing');
+
+ SELECT * FROM emp_personal;
+
+ CREATE TABLE emp_salary (
+         emp_id INT PRIMARY KEY,
+         salary INT
+     );
+
+INSERT INTO emp_salary VALUES
+     (1, 40000),
+     (2, 50000),
+     (3, 45000),
+     (4, 48000);
+
+ SELECT * FROM emp_salary;
+
+CREATE VIEW emp_complete_view AS
+     SELECT e.emp_id, e.emp_name, e.region, p.dept, s.salary
+     FROM (
+         SELECT * FROM emp_north
+         UNION ALL
+         SELECT * FROM emp_south
+     ) e
+     JOIN emp_personal p ON e.emp_id = p.emp_id
+     JOIN emp_salary s ON e.emp_id = s.emp_id;
+
+SELECT * FROM emp_complete_view;
+

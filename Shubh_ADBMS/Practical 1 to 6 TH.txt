@@ -1,0 +1,450 @@
+PRACTICAL N0:1
+Practical: Implement Joins, Nested Queries, Set Operations, Views,
+Indexes, Stored Procedures, Triggers, Cursors
+Aim
+To understand and implement various advanced SQL features such as Joins,
+Nested Queries, Set Operations, Views, Indexes, Stored Procedures, Triggers,
+and Cursors in a relational database environment using MySQL.
+Objectives
+1. To learn the concepts of relational operations required for advanced
+database manipulation.
+2. To apply Joins for combining data from multiple tables.
+3. To execute Nested Queries for complex data retrieval.
+4. To perform Set Operations such as UNION and INTERSECT (or
+workarounds in MySQL).
+5. To create and use Views for simplified data access and abstraction.
+6. To create and use Indexes for performance optimization.
+7. To develop Stored Procedures for modular and reusable SQL logic.
+8. To implement Triggers to automate actions in response to database
+events.
+9. To understand and implement Cursors for row-by-row processing in
+MySQL.
+Software / Tools Used
+• MySQL Server (version 5.7 or above)
+• MySQL Workbench / Command-line Client
+• Operating System: Windows / Linux
+Theory
+1. Joins
+Joins are used to combine rows from two or more tables based on a related
+column. Types include:
+• INNER JOIN – returns matching rows from both tables.
+• LEFT JOIN – returns all rows from the left table with matched rows
+from the right.
+• RIGHT JOIN – returns all rows from the right with matched rows from
+the left.
+• FULL JOIN – not supported directly in MySQL; can be done using
+UNION.
+Joins help achieve relational mapping across normalized tables.
+2. Nested Queries (Subqueries)
+A nested query is a query inside another query. It is used for:
+• Filtering results based on another result set.
+• Comparing values with aggregate results.
+• Returning single or multiple rows.
+Types include:
+• Single-row subquery
+• Multi-row subquery
+• Correlated subquery
+Nested queries allow complex decision-making in data retrieval.
+3. Set Operations
+MySQL supports:
+• UNION – combines results of two queries and removes duplicates.
+• UNION ALL – combines results including duplicates.
+MySQL does not support INTERSECT or EXCEPT directly, but we
+can simulate them using joins and IN/NOT IN operations.
+Set operations help compare, merge, and filter multiple query results.
+4. Views
+A View is a virtual table created from a SELECT query.
+Features:
+• Simplifies complex queries.
+• Provides an additional security layer.
+• Helps restrict column-level access.
+• Stores reusable logic for frequent queries.
+Views do not store data physically (unless materialized in other DBMS).
+5. Indexes
+An Index improves the speed of data retrieval by creating a pointer-like
+structure.
+Types include:
+• Primary index
+• Unique index
+• Composite index
+• Full-text index
+Indexes reduce search time but increase insertion/update overhead because the
+index must be updated.
+6. Stored Procedures
+A Stored Procedure is a precompiled collection of SQL statements stored in the
+database.
+Advantages:
+• Improves performance
+• Reusable
+• Reduces network traffic
+• Provides modular programming
+Procedures may use parameters (IN, OUT, INOUT) and control
+structures such as IF, LOOP, WHILE.
+7. Triggers
+A Trigger is a block of code that automatically executes in response to database
+events such as INSERT, UPDATE, DELETE.
+Uses:
+• Audit logging
+• Automatic calculations
+• Enforcing constraints
+• Maintaining history tables
+Triggers ensure automatic, rule-based processing.
+8. Cursors
+A Cursor allows row-by-row processing of query results.
+Steps:
+1. Declare cursor
+2. Open cursor
+3. Fetch rows
+4. Process each row
+5. Close cursor
+Cursors are used when operations require sequential access instead of setbased processing.
+Result / Conclusion
+The concepts of Joins, Nested Queries, Set Operations, Views, Indexes, Stored
+Procedures, Triggers, and Cursors were successfully implemented using
+MySQL. These advanced features enhance data retrieval, automate database
+operations, optimize performance, and support modular SQL programming in
+relational database systems.
+PRACTICAL NO:2
+Practical: Implementing Checkpoints in DBMS
+Aim
+To study and understand how checkpoints are implemented in a DBMS to
+support efficient recovery from system failures and maintain database
+consistency.
+Objectives
+1. To understand the concept and significance of checkpoints in crash
+recovery.
+2. To learn how checkpoints minimize the amount of work needed during
+recovery.
+3. To study the role of checkpoints in the Write-Ahead Logging (WAL)
+mechanism.
+4. To understand how DBMS uses checkpoints for reducing redo/undo
+operations.
+Software / Tools Used
+• MySQL Server
+• MySQL Workbench / Command-line client
+• Operating System: Windows / Linux
+Theory
+1. What is a Checkpoint?
+A checkpoint is a point in time where the DBMS writes all in-memory
+modified data (dirty pages) and log records to stable storage. It ensures that the
+database can recover quickly after a crash by reducing the amount of log
+scanning required.
+2. Purpose of Checkpoints
+• Ensures that all committed transactions are saved permanently to disk.
+• Reduces the recovery time by limiting how far back the system must read
+logs.
+• Helps maintain database consistency after a system crash.
+• Clears unnecessary log records that are no longer needed for recovery.
+3. How Checkpoints Work
+During a checkpoint, the DBMS performs the following actions:
+1. Writes all dirty buffer pages to disk.
+2. Writes all log records to the log file.
+3. Marks the checkpoint in the log (Checkpoint LSN).
+4. Records which active transactions exist at the checkpoint.
+This allows the recovery manager to begin recovery from the last checkpoint
+rather than from the beginning of the log file.
+4. Types of Checkpoints
+• Sharp Checkpoint: DBMS flushes all dirty pages and logs at once.
+• Fuzzy Checkpoint: DBMS marks a checkpoint without immediately
+flushing everything; writing happens gradually.
+• Coordinated Checkpoint: Used in distributed systems; all nodes
+synchronize checkpoints.
+MySQL uses fuzzy checkpoints to avoid performance drops during heavy
+workloads.
+5. Role of Checkpoints in Recovery
+During recovery, two main operations take place:
+• Undo (for incomplete/uncommitted transactions)
+• Redo (for committed transactions not yet written to disk)
+Since checkpoints ensure many updates are safely written to disk, the DBMS
+scans much fewer log records, speeding up recovery.
+Result / Conclusion
+The concept of checkpoints was successfully studied and understood.
+Checkpoints help DBMS minimize recovery time by saving the current state of
+the system and writing necessary changes to stable storage. This ensures
+efficient crash recovery, improved performance, and database consistency.
+PRACTICAL NO:3
+Practical: Implement Discretionary Access Control (DAC) to Demonstrate
+Granting and Revoking Privileges in a DBMS
+Aim
+To understand and implement Discretionary Access Control (DAC) in a DBMS
+by demonstrating how privileges can be granted and revoked for controlling
+user access to database objects.
+Objectives
+1. To study the concept of Discretionary Access Control in database
+security.
+2. To understand how permissions are assigned to users for database
+objects.
+3. To learn how to grant and revoke privileges on tables, views, and other
+objects.
+4. To observe how DAC helps ensure secure and authorized access to
+database resources.
+Software / Tools Used
+• MySQL Server
+• MySQL Workbench / CLI
+• Operating System: Windows / Linux
+Theory
+1. What is Discretionary Access Control (DAC)?
+Discretionary Access Control is a security model where the owner of a database
+object (table, view, etc.) has full authority to decide who can access it and what
+type of operations they may perform. Access is granted based on the user's
+identity and the permissions assigned to them.
+2. Key Features of DAC
+• Owner-based permissions: The creator of the object controls access
+rights.
+• Granular privileges: SELECT, INSERT, UPDATE, DELETE,
+EXECUTE, and more.
+• Flexible management: Owners and administrators can modify
+permissions anytime.
+• User-centric control: Access depends on specific users or roles.
+3. Granting Privileges
+In DAC, privileges are assigned using a grant mechanism.
+Common privileges include:
+• SELECT – read data
+• INSERT – add new data
+• UPDATE – modify existing data
+• DELETE – remove data
+• ALL PRIVILEGES – full access to the object
+Granting permissions allows specific users to perform operations on chosen
+database objects.
+4. Revoking Privileges
+Revoking is the process of removing previously granted permissions.
+This ensures:
+• Access can be restricted anytime
+• Unauthorized use is prevented
+• Privilege escalation is controlled
+Revoking ensures security when roles change or when access is no longer
+needed.
+5. Importance of DAC
+• Protects sensitive data
+• Prevents accidental or unauthorized changes
+• Helps maintain data integrity
+• Supports multi-user environments
+• Allows custom access levels for each user
+DAC is widely used because it provides simple, flexible, and customizable
+access control based on object ownership.
+Result / Conclusion
+Discretionary Access Control (DAC) was successfully implemented by
+understanding and applying privilege management operations such as granting
+and revoking user permissions. This practical demonstrates how database
+security and controlled access can be maintained effectively in a relational
+DBMS using DAC.
+ PRACTICAL N0:4
+Practical: Implement Horizontal and Vertical Fragmentation by
+Partitioning Tables
+Aim
+To understand and implement horizontal and vertical fragmentation of database
+tables by partitioning rows and columns according to specific criteria.
+Objectives
+1. To learn the concept of fragmentation in Distributed Database Systems
+(DDBMS).
+2. To implement horizontal fragmentation by selecting rows based on
+conditions.
+3. To implement vertical fragmentation by dividing columns based on
+departmental needs.
+4. To understand how fragmentation improves performance, availability,
+and security.
+5. To study the importance of fragmentation in distributed and large-scale
+databases.
+Software / Tools Used
+• MySQL Server
+• MySQL Workbench / CLI
+• Operating System: Windows / Linux /
+Theory
+1. Fragmentation in Distributed Databases
+Fragmentation is the process of dividing a table into smaller logical pieces to
+improve performance, locality of data access, and manageability. Each fragment
+can be stored on different sites in a distributed system.
+There are two main types of fragmentation:
+Horizontal Fragmentation
+Definition:
+Horizontal fragmentation divides a table by rows based on a condition
+(predicate). Each fragment contains a subset of tuples but all columns remain
+the same.
+Purpose:
+• To store region-wise or department-wise data separately
+• To reduce network traffic by sending only relevant rows
+• To improve performance and availability
+Example Logic:
+If a company stores customer data across regions:
+• Fragment 1: Customers from North region
+• Fragment 2: Customers from South region
+Each fragment contains all the original columns but only selected rows.
+Vertical Fragmentation
+Definition:
+Vertical fragmentation divides a table by columns, creating sub-tables that store
+different sets of attributes. Each fragment contains a subset of columns and
+usually includes the primary key to maintain reconstruction.
+Purpose:
+• To give departments only the columns they require
+• To improve security by restricting access to sensitive columns
+• To reduce storage and processing overhead for specific operations
+Example Logic:
+For an employee table:
+• HR fragment stores: EmployeeID, Name, Salary
+• IT fragment stores: EmployeeID, Email, Department
+Both fragments include EmployeeID to allow joining them back when needed.
+Benefits of Fragmentation
+• Improved performance through localized access
+• Enhanced security by isolating sensitive attributes
+• Better availability as fragments are distributed
+• Reduced storage overhead for department-specific operations
+• Faster query processing for region-wise or attribute-specific queries
+Result / Conclusion
+Horizontal and vertical fragmentation were successfully studied and
+implemented. Horizontal fragmentation allowed row-level partitioning based on
+regions, while vertical fragmentation separated columns according to
+departmental needs. This practical demonstrates how fragmentation supports
+efficiency, security, and scalability in distributed database systems.
+PRACTICAL NO:6
+Practical: Implement Various Types of Backups (Full, Incremental,
+Differential) Using MongoDB
+Aim
+To study and implement different types of database backups—Full Backup,
+Incremental Backup, and Differential Backup—using MongoDB to ensure data
+protection and recovery.
+Objectives
+1. To understand the importance of backup techniques in NoSQL databases.
+2. To learn how MongoDB handles full, incremental, and differential
+backups.
+3. To study backup strategies used for disaster recovery and high
+availability.
+4. To analyze scenarios where each type of backup is suitable.
+5. To understand the role of oplog-based backups in MongoDB.
+Software / Tools Used
+• MongoDB Community Server / Atlas
+• MongoDB Shell (mongosh)
+• MongoDB Tools (mongodump, mongorestore)
+• Operating System: Windows
+Theory
+1. Backup in MongoDB
+A backup is a copy of database data used for restoring the system after data
+loss, corruption, or system failure.
+MongoDB supports multiple backup strategies suitable for both standalone and
+distributed replica set environments.
+2. Full Backup
+Definition:
+A full backup is a complete copy of the entire MongoDB database or specific
+collections at a given point in time.
+Characteristics:
+• Captures all data
+• Easiest to restore
+• Large storage required
+• Time-consuming for large databases
+Use Cases:
+• Initial backup setup
+• Weekly backup plans
+• When major system upgrade is planned
+Full backups ensure the safest way to recover the entire database.
+3. Incremental Backup
+Definition:
+An incremental backup stores only the data that has changed since the last
+backup (full or incremental).
+How It Works in MongoDB:
+• MongoDB uses oplog (operation log) in replica sets
+• Oplog-based tools capture only recent write operations
+• Saves significant space and time
+Characteristics:
+• Very fast
+• Requires a full backup as a base
+• Smaller storage footprint
+• Restore requires applying multiple backup layers
+Use Cases:
+• High-frequency backups (hourly or daily)
+• Large production databases
+• Real-time sync using oplog tailing
+4. Differential Backup
+Definition:
+A differential backup stores only the changes made since the last full backup,
+not since last incremental.
+How It Works in MongoDB:
+MongoDB does not have a built-in command for differential backups, but the
+concept is implemented by:
+• Comparing current data state with last full backup
+• Capturing only modified documents
+• Often done using third-party schedulers or custom scripts
+Characteristics:
+• Faster than full backup
+• Larger than incremental backup
+• Restore process uses only the last full + last differential
+Use Cases:
+• Mid-week backups
+• Systems requiring simpler restore process than incremental backup
+• Balanced speed & storage requirements
+5. Importance of Backup Strategies
+• Protects against accidental deletion
+• Essential for system crashes and hardware failures
+• Ensures high availability
+• Helps achieve disaster recovery objectives (RPO and RTO)
+• Supports data migration and upgrades
+Result / Conclusion
+Different backup types—Full, Incremental, and Differential—were studied and
+conceptually implemented using MongoDB. Full backup provides complete
+data safety, incremental backup captures only recent changes using oplog, and
+differential backup stores data changed since the last full backup. These
+strategies ensure reliable data protection and recovery in MongoDB
+environments.
+
+ PRACTICAL NO:5
+Practical: Implement a View that Integrates Multiple Fragmented Tables
+Aim
+To create and implement a view that integrates multiple horizontally or
+vertically fragmented tables to provide a unified logical representation of data.
+Objectives
+1. To understand how fragmented tables can be combined using a view.
+2. To learn the process of reconstructing global relations from fragments.
+3. To study how views provide a single virtual table from multiple data
+sources.
+4. To demonstrate integration of horizontal and vertical fragments using
+SQL views.
+5. To understand the importance of logical data independence in distributed
+databases.
+Software / Tools Used
+• MySQL Server
+• MySQL Workbench / CLI
+• Operating System: Windows / Linux
+Theory
+1. What is a View?
+A view is a logical or virtual table created using a SQL query. It does not store
+data physically but fetches data from underlying base tables or fragments when
+accessed.
+Views help:
+• Combine data from multiple fragments
+• Simplify complex queries
+• Provide abstraction and security
+• Reconstruct original tables in distributed systems
+2. Fragment Integration
+In distributed databases, a single logical table may be split into fragments:
+Horizontal fragments:
+Contain different rows from the same table.
+Integration is done using UNION or UNION ALL.
+Vertical fragments:
+Contain different columns, usually share the same primary key.
+Integration is done using JOINs.
+Views help merge these fragments transparently.
+3. Reconstructing Horizontal Fragments
+If a table is divided by region (North, South, East, West), a view can integrate
+them:
+• Combines all rows
+• Ensures the same number of columns
+• Uses UNION for merging
+This gives a single logical table of all records.
+4. Reconstructing Vertical Fragments
+If a table is split by departments (HR, Accounts, Admin), a view can integrate
+them:
+• Uses JOIN on the primary key
+• Ensures no duplicate columns
+• Recreates the original table layout
+The view provides all attributes together while the fragments remain separate.
+5. Significance of Using Views for Fragment Integration
+• Ensures logical transparency for users
+• Makes distribution and fragmentation invisible
+• Provides a unified global schema
+• Simplifies application development
+• Enhances security by allowing controlled access to combined data
+• Supports distributed query processing
+Result / Conclusion
+A view integrating multiple fragmented tables was successfully designed
+conceptually. This view reconstructs data from horizontal or vertical fragments
+to present a unified logical table to users. The practical demonstrates how views
+provide logical data independence and help merge distributed fragments in a
+transparent manner.
